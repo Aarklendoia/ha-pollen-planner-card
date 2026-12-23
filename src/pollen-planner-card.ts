@@ -7,7 +7,7 @@ import { byLevel, hoursChart, seasonChart } from "./charts";
 import { styles } from "./styles";
 import "./editor";
 
-const VERSION = "0.0.0"; // x-release-please-version
+const VERSION = "0.1.0"; // x-release-please-version
 /** How often the current hour is redrawn. */
 const TICK_MS = 60_000;
 /** How long a failed note stays shown. */
