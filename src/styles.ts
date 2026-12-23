@@ -144,13 +144,12 @@ export const styles = css`
     flex: none;
   }
   .chart {
-    width: 100%;
-    height: auto;
+    max-width: 100%;
     display: block;
     overflow: visible;
   }
   .chart text {
-    font-size: 9px;
+    font-size: 11px;
     fill: var(--secondary-text-color);
     text-anchor: middle;
   }
