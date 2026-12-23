@@ -12,6 +12,8 @@ const VERSION = "0.1.0"; // x-release-please-version
 const TICK_MS = 60_000;
 /** How long a failed note stays shown. */
 const FEEDBACK_MS = 4_000;
+/** ha-card's padding, in styles.ts. */
+const PADDING = 16;
 
 console.info(`%c POLLEN-PLANNER-CARD %c ${VERSION} `, "color:#fff;background:#f2a900;font-weight:700", "color:#f2a900");
 
@@ -24,6 +26,9 @@ export class PollenPlannerCard extends LitElement {
   @state() private _busy = false;
   @state() private _failed = false;
   @state() private _now = Date.now();
+  /** Width of the card's content, for the charts. */
+  @state() private _width = 320;
+  private _resize?: ResizeObserver;
   private _unsubscribe?: Promise<() => Promise<void>>;
   private _subscribedTo?: string;
   private _connection?: HomeAssistant["connection"];
@@ -58,12 +63,18 @@ export class PollenPlannerCard extends LitElement {
   connectedCallback(): void {
     super.connectedCallback();
     this._timer = window.setInterval(() => (this._now = Date.now()), TICK_MS);
+    this._resize = new ResizeObserver(([entry]) => {
+      const width = Math.max(200, Math.floor(entry.contentRect.width) - 2 * PADDING);
+      if (width !== this._width) this._width = width;
+    });
+    this._resize.observe(this);
   }
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
     window.clearInterval(this._timer);
     window.clearTimeout(this._failedTimer);
+    this._resize?.disconnect();
     this._unsubscribeNow();
   }
 
@@ -192,7 +203,7 @@ export class PollenPlannerCard extends LitElement {
     return html`<section>
       <h3>${t("hours")}</h3>
       ${hours.length
-        ? hoursChart(hours, this._now, airing, { today: t("today"), tomorrow: t("tomorrow") })
+        ? hoursChart(hours, this._now, airing, { today: t("today"), tomorrow: t("tomorrow") }, this._width)
         : html`<div class="hint">${t("no_hours")}</div>`}
       <div class="row airing">
         <span class="dot"></span>
@@ -259,11 +270,19 @@ export class PollenPlannerCard extends LitElement {
     return html`<section>
       <h3>${t("season")}</h3>
       ${journal.length
-        ? html`${seasonChart(byLevel(journal), shown.max_symptoms ?? 5, shown.threshold ?? 4, {
-              threshold: t("threshold"),
-              days: (n) => t("days_noted", { n }),
-            })}
-            <div class="hint">${t("season_hint", { n: journal.length })}</div>`
+        ? html`${seasonChart(
+              byLevel(journal),
+              shown.max_symptoms ?? 5,
+              shown.threshold ?? 4,
+              {
+                threshold: t("threshold"),
+                days: (n) => t("days_noted", { n }),
+              },
+              this._width,
+            )}
+            <div class="hint">
+              ${journal.length === 1 ? t("season_hint_one") : t("season_hint", { n: journal.length })}
+            </div>`
         : html`<div class="hint">${t("season_empty")}</div>`}
     </section>`;
   }

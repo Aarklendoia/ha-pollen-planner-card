@@ -85,6 +85,7 @@ function hass(entry) {
 }
 
 if (location.hash.includes("dark")) document.body.classList.add("dark");
+if (location.hash.includes("wide")) document.body.classList.add("wide");
 await import("../dist/pollen-planner-card.js");
 const grid = document.getElementById("grid");
 for (const entry of ["season", "winter", "missing"]) {

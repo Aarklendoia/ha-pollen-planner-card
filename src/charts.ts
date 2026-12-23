@@ -2,7 +2,7 @@ import { svg, type TemplateResult } from "lit";
 import { LEVELS, levelColor } from "./levels";
 import type { Noted } from "./types";
 
-const W = 320;
+/** Drawn at the card's real width, so the text keeps its size: only the width follows the card. */
 const H = 96;
 const TOP = 8;
 const BOTTOM = 18;
@@ -14,6 +14,7 @@ export function hoursChart(
   now: number,
   airing: number | undefined,
   labels: { today: string; tomorrow: string },
+  W: number,
 ): TemplateResult {
   const start = new Date(now);
   start.setHours(0, 0, 0, 0);
@@ -28,7 +29,7 @@ export function hoursChart(
     ? `${line}L${points[points.length - 1][0].toFixed(1)},${H - BOTTOM}L${points[0][0].toFixed(1)},${H - BOTTOM}Z`
     : "";
   const ticks = [6, 12, 18, 30, 36, 42];
-  return svg`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">
+  return svg`<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img">
     <line class="axis" x1="0" x2="${W}" y1="${H - BOTTOM}" y2="${H - BOTTOM}" />
     <line class="midnight" x1="${W / 2}" x2="${W / 2}" y1="${TOP}" y2="${H - BOTTOM}" />
     ${ticks.map(
@@ -74,13 +75,14 @@ export function seasonChart(
   maxScore: number,
   threshold: number,
   labels: { threshold: string; days: (n: number) => string },
+  W: number,
 ): TemplateResult {
   const slot = W / stats.length;
-  const bar = slot * 0.56;
+  const bar = Math.min(slot * 0.56, 36);
   const top = TOP + 10;
   const base = H - BOTTOM - 10;
   const mark = (threshold - 1) * slot;
-  return svg`<svg class="chart season" viewBox="0 0 ${W} ${H}" role="img">
+  return svg`<svg class="chart season" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img">
     <line class="axis" x1="0" x2="${W}" y1="${base}" y2="${base}" />
     ${stats.map(({ level, days, mean }, i) => {
       const cx = i * slot + slot / 2;
