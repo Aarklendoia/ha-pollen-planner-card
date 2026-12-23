@@ -27,12 +27,16 @@ export interface PollenCardConfig {
 }
 
 export type Source = "atmo_france" | "open_meteo";
+export type Pollen = "grass" | "birch" | "alder" | "olive" | "ragweed" | "mugwort";
 
 export interface Day {
   date: string;
   level: number | null;
   grains: number | null;
   source: Source | null;
+  /** Since 0.3: the pollen that sets the level, and the level of each one followed. */
+  pollen?: Pollen | null;
+  levels?: Partial<Record<Pollen, number | null>>;
 }
 
 export interface Noted {
@@ -50,6 +54,8 @@ export interface Snapshot {
   title?: string;
   commune?: string | null;
   threshold?: number;
+  /** Since 0.3; grass alone before. */
+  pollens?: Pollen[];
   max_symptoms?: number;
   days?: Day[];
   hours?: [string, number][];

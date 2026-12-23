@@ -51,6 +51,17 @@ const SNAPSHOTS = {
     hours: season, airing: airing(season), read: { atmo_france: new Date().toISOString() },
     symptoms_today: 2, journal: journal(), symptoms_entity: "number.pollens_symptoms_today",
   },
+  several: {
+    entry_id: "several", loaded: true, title: "Pollens", commune: "Angers", threshold: 4, max_symptoms: 5,
+    pollens: ["grass", "birch", "ragweed"],
+    days: [
+      { date: day(0), level: 5, grains: 260, source: "atmo_france", pollen: "birch", levels: { grass: 2, birch: 5, ragweed: 1 } },
+      { date: day(1), level: 3, grains: 40, source: "atmo_france", pollen: "grass", levels: { grass: 3, birch: 2, ragweed: 1 } },
+      { date: day(2), level: 2, grains: 8, source: "open_meteo", pollen: "grass", levels: { grass: 2, birch: 1, ragweed: 1 } },
+    ],
+    hours: season, airing: airing(season), read: { atmo_france: new Date().toISOString() },
+    symptoms_today: null, journal: journal(), symptoms_entity: "number.pollens_symptoms_today",
+  },
   winter: {
     entry_id: "winter", loaded: true, title: "Pollens", commune: "Angers", threshold: 4, max_symptoms: 5,
     days: [
@@ -88,7 +99,7 @@ if (location.hash.includes("dark")) document.body.classList.add("dark");
 if (location.hash.includes("wide")) document.body.classList.add("wide");
 await import("../dist/pollen-planner-card.js");
 const grid = document.getElementById("grid");
-for (const entry of ["season", "winter", "missing"]) {
+for (const entry of ["season", "several", "winter", "missing"]) {
   const card = document.createElement("pollen-planner-card");
   card.setConfig({ type: "custom:pollen-planner-card" });
   card.hass = hass(entry);
