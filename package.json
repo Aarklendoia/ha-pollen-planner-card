@@ -1,0 +1,24 @@
+{
+  "name": "ha-pollen-planner-card",
+  "version": "0.0.0",
+  "description": "Lovelace card for Pollen Planner: the grass pollen of three days, the hour to air, and the symptoms",
+  "type": "module",
+  "main": "dist/pollen-planner-card.js",
+  "scripts": {
+    "build": "rollup -c",
+    "watch": "rollup -c -w",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "lit": "^3.2.0"
+  },
+  "devDependencies": {
+    "@rollup/plugin-node-resolve": "^16.0.0",
+    "@rollup/plugin-terser": "^1.1.0",
+    "esbuild": "^0.28.2",
+    "rollup": "^4.24.0",
+    "rollup-plugin-esbuild": "^6.2.1",
+    "typescript": "^7.0.2"
+  }
+}
