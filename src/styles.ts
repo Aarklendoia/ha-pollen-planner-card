@@ -71,6 +71,25 @@ export const styles = css`
     gap: 2px;
     min-width: 0;
   }
+  .pollens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.85em;
+    background: var(--secondary-background-color, rgba(127, 127, 127, 0.08));
+  }
+  .chip .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
   .days {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -105,6 +124,10 @@ export const styles = css`
     font-size: 0.85em;
     color: var(--secondary-text-color);
     text-transform: capitalize;
+  }
+  .by {
+    font-size: 0.85em;
+    color: var(--secondary-text-color);
   }
   .what {
     font-weight: 500;

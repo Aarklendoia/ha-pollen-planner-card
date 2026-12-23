@@ -1,6 +1,6 @@
 # Pollen Planner Card
 
-A Lovelace card for [Pollen Planner](https://github.com/Aarklendoia/ha-pollen-planner): the grass pollen of today and the next two days, the best hour to air, your symptoms in one tap, and the season that shows from which level they start.
+A Lovelace card for [Pollen Planner](https://github.com/Aarklendoia/ha-pollen-planner): the pollen of today and the next two days, the best hour to air, your symptoms in one tap, and the season that shows from which level they start.
 
 <p>
   <img src="docs/screenshot-light.png" alt="The card in the pollen season, light theme, in French" width="320" />
@@ -10,6 +10,7 @@ A Lovelace card for [Pollen Planner](https://github.com/Aarklendoia/ha-pollen-pl
 
 - **Today's level** in Atmo France's colours (1 very low to 6 extremely high), with the grains per m³ and the source: Atmo France, or estimated from Open-Meteo when Atmo has nothing for that day.
 - **Tomorrow and the day after**, outlined in red from your alert threshold on.
+- **Several pollens** (with Pollen Planner 0.3 or later, when more than one is followed): the one that sets each day's level, and today's level of each.
 - **Hour by hour**, today and tomorrow, with the current hour and the **best hour to air** (the hour with the least pollen in the next 24 hours, between 7:00 and 21:00).
 - **Your symptoms**, from 0 to 5, noted in one tap. They stay in Home Assistant.
 - **Your season**: the average symptoms by pollen level, over the days noted, beside your alert threshold. It shows whether the threshold suits you.

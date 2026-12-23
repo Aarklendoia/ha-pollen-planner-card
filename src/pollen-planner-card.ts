@@ -1,6 +1,6 @@
 import { LitElement, html, nothing, type PropertyValues, type TemplateResult } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import type { Day, HomeAssistant, PollenCardConfig, Snapshot } from "./types";
+import type { Day, HomeAssistant, Pollen, PollenCardConfig, Snapshot } from "./types";
 import { localizer, type LocalizeKey, type Localizer } from "./localize";
 import { levelColor, levelInk } from "./levels";
 import { byLevel, hoursChart, seasonChart } from "./charts";
@@ -135,13 +135,16 @@ export class PollenPlannerCard extends LitElement {
         </div>
       </ha-card>`;
     }
-    const name = this._config.name || shown.commune || shown.title || t("title");
+    const pollens = shown.pollens?.length ? shown.pollens : (["grass"] as Pollen[]);
+    const several = pollens.length > 1;
+    const title = several ? t("title_many") : t(`title_${pollens[0]}` as LocalizeKey);
+    const name = this._config.name || shown.commune || shown.title || title;
     return html`<ha-card>
       <div class="head">
         <div class="name">${name}</div>
-        <div class="title">${t("title")}</div>
+        <div class="title">${title}</div>
       </div>
-      ${this._renderDays(shown.days, shown.threshold ?? 4)}
+      ${this._renderDays(shown.days, shown.threshold ?? 4, several ? pollens : [])}
       ${this._config.show_hours !== false ? this._renderHours(shown) : nothing}
       ${this._config.show_symptoms !== false ? this._renderSymptoms(shown) : nothing}
       ${this._config.show_season !== false ? this._renderSeason(shown) : nothing}
@@ -158,15 +161,27 @@ export class PollenPlannerCard extends LitElement {
     return new Date(`${day.date}T12:00:00`).toLocaleDateString(this._lang, { weekday: "long" });
   }
 
-  private _renderDays(days: Day[], threshold: number): TemplateResult {
+  private _pollenName(pollen: Pollen): string {
+    return this._t(`pollen_${pollen}` as LocalizeKey);
+  }
+
+  /** With several pollens followed, the one that sets the day's level. */
+  private _mostly(day: Day, several: boolean): string | undefined {
+    return several && day.pollen && (day.level ?? 0) > 1
+      ? this._t("mostly", { pollen: this._pollenName(day.pollen).toLowerCase() })
+      : undefined;
+  }
+
+  /** `pollens`: those followed, only when there are several. */
+  private _renderDays(days: Day[], threshold: number, pollens: Pollen[]): TemplateResult {
     const t = this._t;
+    const several = pollens.length > 1;
     const [today, ...next] = days;
     const sub =
       today.grains === 0
-        ? t("no_grains")
-        : today.grains !== null
-          ? t("grains", { n: Math.round(today.grains) })
-          : "";
+        ? t(several ? "no_pollen" : "no_grains")
+        : (this._mostly(today, several) ??
+          (today.grains !== null ? t("grains", { n: Math.round(today.grains) }) : ""));
     return html`
       <div class="hero">
         <div class="badge" style="background:${levelColor(today.level)};color:${levelInk(today.level)}">
@@ -178,6 +193,17 @@ export class PollenPlannerCard extends LitElement {
           ${today.source ? html`<div class="source">${t(`source_${today.source}` as LocalizeKey)}</div>` : nothing}
         </div>
       </div>
+      ${several
+        ? html`<div class="pollens">
+            ${pollens.map((pollen) => {
+              const level = today.levels?.[pollen] ?? null;
+              return html`<span class="chip">
+                <span class="dot" style="background:${levelColor(level)}"></span>
+                ${this._pollenName(pollen)} ${level ?? "–"}
+              </span>`;
+            })}
+          </div>`
+        : nothing}
       <div class="days">
         ${next.map((day, i) => {
           const alert = day.level !== null && day.level >= threshold;
@@ -188,6 +214,7 @@ export class PollenPlannerCard extends LitElement {
             <span class="label">
               <span class="when">${this._dayName(day, i + 1)}</span>
               <span class="what">${this._levelName(day.level)}</span>
+              ${this._mostly(day, several) ? html`<span class="by">${this._mostly(day, several)}</span>` : nothing}
               ${alert ? html`<span class="warn">${t("alert", { n: threshold })}</span>` : nothing}
             </span>
           </div>`;
