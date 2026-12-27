@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/Aarklendoia/ha-pollen-planner-card/compare/v0.2.0...v0.3.0) (2026-12-27)
+
+
+### Features
+
+* show which pollen sets the level, and fill the card with the charts ([#5](https://github.com/Aarklendoia/ha-pollen-planner-card/issues/5)) ([eeb904d](https://github.com/Aarklendoia/ha-pollen-planner-card/commit/eeb904d2ef0ff23c0619e7e6573cdbbdec051684))
+
 ## [0.2.0](https://github.com/Aarklendoia/ha-pollen-planner-card/compare/v0.1.0...v0.2.0) (2026-12-23)
 
 
