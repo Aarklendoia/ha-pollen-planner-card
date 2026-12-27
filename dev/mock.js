@@ -103,6 +103,9 @@ for (const entry of ["season", "several", "winter", "missing"]) {
   const card = document.createElement("pollen-planner-card");
   card.setConfig({ type: "custom:pollen-planner-card" });
   card.hass = hass(entry);
-  grid.append(card);
+  // Wrapped as Home Assistant does: a direct child of the grid would be made a block, whatever its own display.
+  const wrapper = document.createElement("div");
+  wrapper.append(card);
+  grid.append(wrapper);
 }
 
