@@ -3,6 +3,8 @@ import { css } from "lit";
 /** The amber and blue of the integration's icon, beside Atmo France's level colours. */
 export const styles = css`
   :host {
+    /* An inline element measures 0 wide to the ResizeObserver: the charts would stay at their minimum. */
+    display: block;
     --pp-amber: #f2a900;
     --pp-blue: #2163c9;
     --pp-red: #d62828;
